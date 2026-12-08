@@ -19,18 +19,16 @@
             display: flex;
             justify-content: center;
             padding: 48px 20px 40px;
-            background-image: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0, 191, 255, 0.12), transparent);
         }
-        .card { width: 100%; max-width: 480px; text-align: center; }
-        .cover {
-            height: 150px;
-            background: linear-gradient(180deg, #050505 0%, #071224 100%);
-            border-radius: 16px;
-            margin-bottom: -55px;
-            overflow: hidden;
-            position: relative;
+        #waves {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
         }
-        .cover canvas { display: block; width: 100%; height: 100%; }
+        .card { width: 100%; max-width: 480px; text-align: center; position: relative; z-index: 1; }
         .avatar {
             width: 110px; height: 110px;
             border-radius: 50%;
@@ -148,8 +146,8 @@
     </style>
 </head>
 <body>
+    <canvas id="waves"></canvas>
     <div class="card">
-        <div class="cover"><canvas id="waves"></canvas></div>
         <img class="avatar" src="https://github.com/Brayan-Davi-Dias.png" alt="Brayan Davi">
         <h1>Brayan <span>Davi</span></h1>
         <p class="tagline">"O futuro se escreve em código. Eu já comecei o meu."</p>
@@ -199,25 +197,26 @@
         <footer>© 2026 Brayan Davi Dias Miranda</footer>
     </div>
     <script>
-        // Onda de tecnologia animada na capa: camadas de ondas azuis fluindo + partículas.
+        // Onda de tecnologia animada no fundo inteiro da página: ondas azuis fluindo + partículas.
         (function () {
             var canvas = document.getElementById('waves');
             var ctx = canvas.getContext('2d');
             var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
             var waves = [
-                { color: 'rgba(0, 191, 255, 0.55)', amp: 16, len: 0.006, speed: 0.9, y: 0.62, phase: 0 },
-                { color: 'rgba(37, 99, 235, 0.45)', amp: 22, len: 0.004, speed: 0.6, y: 0.72, phase: 2 },
-                { color: 'rgba(0, 255, 255, 0.22)', amp: 11, len: 0.009, speed: 1.3, y: 0.55, phase: 4 }
+                { color: 'rgba(0, 191, 255, 0.30)', amp: 34, len: 0.0016, speed: 0.7, y: 0.82, phase: 0 },
+                { color: 'rgba(37, 99, 235, 0.24)', amp: 46, len: 0.0011, speed: 0.45, y: 0.90, phase: 2 },
+                { color: 'rgba(0, 255, 255, 0.12)', amp: 24, len: 0.0024, speed: 1.0, y: 0.74, phase: 4 },
+                { color: 'rgba(0, 191, 255, 0.10)', amp: 28, len: 0.0014, speed: 0.55, y: 0.14, phase: 1 }
             ];
             var dots = [];
             function resize() {
-                W = canvas.parentElement.clientWidth;
-                H = canvas.parentElement.clientHeight;
+                W = window.innerWidth;
+                H = window.innerHeight;
                 canvas.width = W * dpr;
                 canvas.height = H * dpr;
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 dots = [];
-                for (var i = 0; i < 26; i++) {
+                for (var i = 0; i < 42; i++) {
                     dots.push({
                         x: Math.random() * W,
                         y: Math.random() * H,
@@ -232,7 +231,7 @@
             function drawWave(w, t) {
                 ctx.beginPath();
                 ctx.moveTo(0, H);
-                for (var x = 0; x <= W; x += 4) {
+                for (var x = 0; x <= W; x += 6) {
                     var y = H * w.y
                         + Math.sin(x * w.len * Math.PI * 2 + t * w.speed + w.phase) * w.amp
                         + Math.sin(x * w.len * 3.1 + t * w.speed * 1.6 + w.phase * 2) * w.amp * 0.35;
@@ -245,8 +244,8 @@
             }
             function frame(t) {
                 ctx.clearRect(0, 0, W, H);
-                var g = ctx.createRadialGradient(W * 0.7, H * 0.4, 0, W * 0.7, H * 0.4, W * 0.6);
-                g.addColorStop(0, 'rgba(0, 191, 255, 0.18)');
+                var g = ctx.createRadialGradient(W * 0.7, H * 0.3, 0, W * 0.7, H * 0.3, W * 0.6);
+                g.addColorStop(0, 'rgba(0, 191, 255, 0.10)');
                 g.addColorStop(1, 'rgba(0, 191, 255, 0)');
                 ctx.fillStyle = g;
                 ctx.fillRect(0, 0, W, H);
