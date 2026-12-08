@@ -22,6 +22,12 @@
             background-image: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0, 191, 255, 0.12), transparent);
         }
         .card { width: 100%; max-width: 480px; text-align: center; }
+        .cover {
+            height: 150px;
+            background: url('fundo-azul-preto.jpg') center/cover no-repeat;
+            border-radius: 16px;
+            margin-bottom: -55px;
+        }
         .avatar {
             width: 110px; height: 110px;
             border-radius: 50%;
@@ -29,6 +35,7 @@
             box-shadow: 0 0 25px rgba(0, 191, 255, 0.45);
             object-fit: cover;
             margin-bottom: 18px;
+            position: relative;
         }
         h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; }
         h1 span { color: #00BFFF; }
@@ -139,6 +146,7 @@
 </head>
 <body>
     <div class="card">
+        <div class="cover"></div>
         <img class="avatar" src="https://github.com/Brayan-Davi-Dias.png" alt="Brayan Davi">
         <h1>Brayan <span>Davi</span></h1>
         <p class="tagline">"O futuro se escreve em código. Eu já comecei o meu."</p>
