@@ -197,16 +197,16 @@
         <footer>© 2026 Brayan Davi Dias Miranda</footer>
     </div>
     <script>
-        // Onda de tecnologia animada no fundo inteiro da página: ondas azuis fluindo + partículas.
+        // Fundo animado: linhas finas de onda estilo sinal/osciloscópio + grade tecnológica + partículas.
         (function () {
             var canvas = document.getElementById('waves');
             var ctx = canvas.getContext('2d');
             var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
             var waves = [
-                { color: 'rgba(0, 191, 255, 0.30)', amp: 34, len: 0.0016, speed: 0.7, y: 0.82, phase: 0 },
-                { color: 'rgba(37, 99, 235, 0.24)', amp: 46, len: 0.0011, speed: 0.45, y: 0.90, phase: 2 },
-                { color: 'rgba(0, 255, 255, 0.12)', amp: 24, len: 0.0024, speed: 1.0, y: 0.74, phase: 4 },
-                { color: 'rgba(0, 191, 255, 0.10)', amp: 28, len: 0.0014, speed: 0.55, y: 0.14, phase: 1 }
+                { color: 'rgba(0, 191, 255, 0.85)', amp: 30, len: 0.0016, speed: 0.9, y: 0.80, phase: 0, width: 1.8 },
+                { color: 'rgba(37, 99, 235, 0.70)', amp: 40, len: 0.0011, speed: 0.6, y: 0.88, phase: 2, width: 1.5 },
+                { color: 'rgba(0, 255, 255, 0.55)', amp: 20, len: 0.0024, speed: 1.2, y: 0.72, phase: 4, width: 1.2 },
+                { color: 'rgba(0, 191, 255, 0.40)', amp: 24, len: 0.0014, speed: 0.7, y: 0.16, phase: 1, width: 1.2 }
             ];
             var dots = [];
             function resize() {
@@ -228,28 +228,55 @@
                     });
                 }
             }
+            function waveY(w, x, t) {
+                return H * w.y
+                    + Math.sin(x * w.len * Math.PI * 2 + t * w.speed + w.phase) * w.amp
+                    + Math.sin(x * w.len * 3.1 + t * w.speed * 1.6 + w.phase * 2) * w.amp * 0.35;
+            }
             function drawWave(w, t) {
+                // linha fina com brilho, estilo sinal/osciloscópio — nada de mancha preenchida
                 ctx.beginPath();
-                ctx.moveTo(0, H);
-                for (var x = 0; x <= W; x += 6) {
-                    var y = H * w.y
-                        + Math.sin(x * w.len * Math.PI * 2 + t * w.speed + w.phase) * w.amp
-                        + Math.sin(x * w.len * 3.1 + t * w.speed * 1.6 + w.phase * 2) * w.amp * 0.35;
-                    ctx.lineTo(x, y);
+                for (var x = 0; x <= W; x += 4) {
+                    if (x === 0) ctx.moveTo(x, waveY(w, x, t));
+                    else ctx.lineTo(x, waveY(w, x, t));
                 }
-                ctx.lineTo(W, H);
-                ctx.closePath();
-                ctx.fillStyle = w.color;
-                ctx.fill();
+                ctx.strokeStyle = w.color;
+                ctx.lineWidth = w.width;
+                ctx.shadowColor = w.color;
+                ctx.shadowBlur = 10;
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+                // pontinhos de dados viajando sobre a linha
+                for (var i = 0; i < 3; i++) {
+                    var dx = ((t * 45 * w.speed + i * (W / 3) + w.phase * 90) % (W + 60)) - 30;
+                    ctx.beginPath();
+                    ctx.arc(dx, waveY(w, dx, t), 2.6, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(180, 235, 255, 0.95)';
+                    ctx.shadowColor = 'rgba(0, 191, 255, 1)';
+                    ctx.shadowBlur = 12;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            }
+            function drawGrid() {
+                ctx.strokeStyle = 'rgba(0, 191, 255, 0.05)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                for (var x = 0; x <= W; x += 64) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+                for (var y = 0; y <= H; y += 64) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+                ctx.stroke();
             }
             function frame(t) {
                 ctx.clearRect(0, 0, W, H);
+                // brilho de fundo
                 var g = ctx.createRadialGradient(W * 0.7, H * 0.3, 0, W * 0.7, H * 0.3, W * 0.6);
                 g.addColorStop(0, 'rgba(0, 191, 255, 0.10)');
                 g.addColorStop(1, 'rgba(0, 191, 255, 0)');
                 ctx.fillStyle = g;
                 ctx.fillRect(0, 0, W, H);
+                drawGrid();
                 for (var i = 0; i < waves.length; i++) drawWave(waves[i], t / 1000);
+                // partículas subindo
                 for (var j = 0; j < dots.length; j++) {
                     var d = dots[j];
                     d.y -= d.vy; d.x += d.vx; d.tw += 0.03;
