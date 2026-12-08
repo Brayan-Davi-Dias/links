@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Brayan Davi — Desenvolvedor Full Stack. Portfólio, GitHub, LinkedIn e contato em um só lugar.">
+    <title>Brayan Davi | Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 48px 20px 40px;
+            background-image: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0, 191, 255, 0.12), transparent);
+        }
+        .card { width: 100%; max-width: 480px; text-align: center; }
+        .avatar {
+            width: 110px; height: 110px;
+            border-radius: 50%;
+            border: 3px solid #00BFFF;
+            box-shadow: 0 0 25px rgba(0, 191, 255, 0.45);
+            object-fit: cover;
+            margin-bottom: 18px;
+        }
+        h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; }
+        h1 span { color: #00BFFF; }
+        .tagline {
+            margin-top: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #00BFFF;
+        }
+        .bio {
+            margin-top: 12px;
+            color: #a3a3a3;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .techs {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            justify-content: center;
+            margin: 20px 0 28px;
+        }
+        .techs span {
+            font-size: 0.8rem; font-weight: 600;
+            color: #00BFFF;
+            background: rgba(0, 191, 255, 0.08);
+            border: 1px solid rgba(0, 191, 255, 0.25);
+            border-radius: 50px;
+            padding: 5px 12px;
+        }
+        .links { display: flex; flex-direction: column; gap: 14px; }
+        .link-btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 1.05rem; font-weight: 700;
+            text-decoration: none;
+            color: #ffffff;
+            background: #141414;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .link-btn i { font-size: 1.25rem; }
+        .link-btn:hover {
+            transform: translateY(-2px);
+            border-color: #00BFFF;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.35);
+        }
+        .link-btn.whatsapp { background: #25D366; border-color: transparent; }
+        .link-btn.whatsapp:hover {
+            background: #1eb856;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.45);
+        }
+        .link-btn.portfolio { background: #2563eb; border-color: transparent; }
+        .link-btn.portfolio:hover {
+            background: #1d4ed8;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.45);
+        }
+        footer { margin-top: 32px; color: #555; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img class="avatar" src="https://github.com/Brayan-Davi-Dias.png" alt="Brayan Davi">
+        <h1>Brayan <span>Davi</span></h1>
+        <p class="tagline">"O futuro se escreve em código. Eu já comecei o meu."</p>
+        <p class="bio">Desenvolvedor Full Stack — Backend e Frontend.<br>Cursando Análise e Desenvolvimento de Sistemas na Anhanguera.<br>Osasco/SP · Buscando estágio e primeira vaga em tecnologia.</p>
+
+        <div class="techs">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>JavaScript</span>
+            <span>HTML/CSS</span>
+            <span>MySQL</span>
+            <span>Git &amp; GitHub</span>
+        </div>
+
+        <div class="links">
+            <a class="link-btn portfolio" href="https://portifoliobrayan.netlify.app" target="_blank" rel="noopener">
+                <i class="fa-solid fa-briefcase"></i> Portfólio
+            </a>
+            <a class="link-btn" href="https://github.com/Brayan-Davi-Dias" target="_blank" rel="noopener">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a class="link-btn" href="https://www.linkedin.com/in/brayan-davi" target="_blank" rel="noopener">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+            <a class="link-btn whatsapp" href="https://wa.me/5511983121427?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20seu%20Instagram%2C%20me%20chamo%20%5Bseu%20nome%5D." target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+            <a class="link-btn" href="https://instagram.com/brayan.144_" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+            <a class="link-btn" href="mailto:brayan.davi2019@gmail.com">
+                <i class="fa-solid fa-envelope"></i> E-mail
+            </a>
+        </div>
+
+        <footer>© 2026 Brayan Davi Dias Miranda</footer>
+    </div>
+</body>
+</html>
