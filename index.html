@@ -44,20 +44,7 @@
             font-size: 0.95rem;
             line-height: 1.6;
         }
-        .techs {
-            display: flex; flex-wrap: wrap; gap: 8px;
-            justify-content: center;
-            margin: 20px 0 28px;
-        }
-        .techs span {
-            font-size: 0.8rem; font-weight: 600;
-            color: #00BFFF;
-            background: rgba(0, 191, 255, 0.08);
-            border: 1px solid rgba(0, 191, 255, 0.25);
-            border-radius: 50px;
-            padding: 5px 12px;
-        }
-        .links { display: flex; flex-direction: column; gap: 14px; }
+        .links { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
         .link-btn {
             display: flex; align-items: center; justify-content: center; gap: 10px;
             width: 100%;
@@ -88,6 +75,48 @@
             border-color: transparent;
             box-shadow: 0 0 20px rgba(37, 99, 235, 0.45);
         }
+        .tools { margin-top: 36px; }
+        .tools summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #141414;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .tools summary::-webkit-details-marker { display: none; }
+        .tools summary:hover {
+            border-color: #00BFFF;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.35);
+        }
+        .tools summary i { font-size: 0.9rem; color: #00BFFF; transition: transform 0.2s ease; }
+        .tools[open] summary i { transform: rotate(180deg); }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .tool {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #141414;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: left;
+        }
+        .tool img { width: 32px; height: 32px; flex-shrink: 0; }
         footer { margin-top: 32px; color: #555; font-size: 0.85rem; }
     </style>
 </head>
@@ -97,15 +126,6 @@
         <h1>Brayan <span>Davi</span></h1>
         <p class="tagline">"O futuro se escreve em código. Eu já comecei o meu."</p>
         <p class="bio">Desenvolvedor Full Stack — Backend e Frontend.<br>Cursando Análise e Desenvolvimento de Sistemas na Anhanguera.<br>Osasco/SP · Buscando estágio e primeira vaga em tecnologia.</p>
-
-        <div class="techs">
-            <span>Python</span>
-            <span>Flask</span>
-            <span>JavaScript</span>
-            <span>HTML/CSS</span>
-            <span>MySQL</span>
-            <span>Git &amp; GitHub</span>
-        </div>
 
         <div class="links">
             <a class="link-btn portfolio" href="https://portifoliobrayan.netlify.app" target="_blank" rel="noopener">
@@ -127,6 +147,22 @@
                 <i class="fa-solid fa-envelope"></i> E-mail
             </a>
         </div>
+
+        <details class="tools">
+            <summary><i class="fa-solid fa-screwdriver-wrench"></i> Minhas Ferramentas <i class="fa-solid fa-chevron-down"></i></summary>
+            <div class="tools-grid">
+                <div class="tool"><img src="https://skillicons.dev/icons?i=py" alt="Python"> Python</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=flask" alt="Flask"> Flask</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=js" alt="JavaScript"> JavaScript</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=html" alt="HTML5"> HTML5</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=css" alt="CSS3"> CSS3</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=mysql" alt="MySQL"> MySQL</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite"> SQLite</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=git" alt="Git"> Git</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=github" alt="GitHub"> GitHub</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=vscode" alt="VS Code"> VS Code</div>
+            </div>
+        </details>
 
         <footer>© 2026 Brayan Davi Dias Miranda</footer>
     </div>
