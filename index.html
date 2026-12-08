@@ -38,8 +38,25 @@
             font-weight: 600;
             color: #00BFFF;
         }
+        .roles {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 14px;
+        }
+        .roles span {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #00BFFF;
+            background: rgba(0, 191, 255, 0.08);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            border-radius: 50px;
+            padding: 6px 14px;
+        }
         .bio {
-            margin-top: 12px;
+            margin-top: 14px;
             color: #a3a3a3;
             font-size: 0.95rem;
             line-height: 1.6;
@@ -75,7 +92,7 @@
             border-color: transparent;
             box-shadow: 0 0 20px rgba(37, 99, 235, 0.45);
         }
-        .tools { margin-top: 36px; }
+        .tools { margin-top: 24px; }
         .tools summary {
             list-style: none;
             cursor: pointer;
@@ -125,7 +142,27 @@
         <img class="avatar" src="https://github.com/Brayan-Davi-Dias.png" alt="Brayan Davi">
         <h1>Brayan <span>Davi</span></h1>
         <p class="tagline">"O futuro se escreve em código. Eu já comecei o meu."</p>
-        <p class="bio">Desenvolvedor Full Stack — Backend e Frontend.<br>Cursando Análise e Desenvolvimento de Sistemas na Anhanguera.<br>Osasco/SP · Buscando estágio e primeira vaga em tecnologia.</p>
+        <div class="roles">
+            <span>Back-end</span>
+            <span>Front-end</span>
+        </div>
+        <p class="bio">Desenvolvedor Full Stack.<br>Cursando Análise e Desenvolvimento de Sistemas na Anhanguera.<br>Osasco/SP · Buscando estágio e primeira vaga em tecnologia.</p>
+
+        <details class="tools">
+            <summary><i class="fa-solid fa-screwdriver-wrench"></i> Minhas Ferramentas <i class="fa-solid fa-chevron-down"></i></summary>
+            <div class="tools-grid">
+                <div class="tool"><img src="https://skillicons.dev/icons?i=py" alt="Python"> Python</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=flask" alt="Flask"> Flask</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=js" alt="JavaScript"> JavaScript</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=html" alt="HTML5"> HTML5</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=css" alt="CSS3"> CSS3</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=mysql" alt="MySQL"> MySQL</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite"> SQLite</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=git" alt="Git"> Git</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=github" alt="GitHub"> GitHub</div>
+                <div class="tool"><img src="https://skillicons.dev/icons?i=vscode" alt="VS Code"> VS Code</div>
+            </div>
+        </details>
 
         <div class="links">
             <a class="link-btn portfolio" href="https://portifoliobrayan.netlify.app" target="_blank" rel="noopener">
@@ -147,22 +184,6 @@
                 <i class="fa-solid fa-envelope"></i> E-mail
             </a>
         </div>
-
-        <details class="tools">
-            <summary><i class="fa-solid fa-screwdriver-wrench"></i> Minhas Ferramentas <i class="fa-solid fa-chevron-down"></i></summary>
-            <div class="tools-grid">
-                <div class="tool"><img src="https://skillicons.dev/icons?i=py" alt="Python"> Python</div>
-                <div class="tool"><img src="https://skillicons.dev/icons?i=flask" alt="Flask"> Flask</div>
-                <div class="tool"><img src="https://skillicons.dev/icons?i=js" alt="JavaScript"> JavaScript</div>
-                <div class="tool"><img src="https://skillicons.dev/icons?i=html" alt="HTML5"> HTML5</div>
-                <div class="tool"><img src="https://skillicons.dev/icons?i=css" alt="CSS3"> CSS3</div>
-                <div class="tool"><img src="https://skillicons.dev/icons?i=mysql" alt="MySQL"> MySQL</div>
-                <div class="tool"><img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite"> SQLite</div>
-                <div class="tool"><img src="https://skillicons.dev/icons?i=git" alt="Git"> Git</div>
-                <div class="tool"><img src="https://skillicons.dev/icons?i=github" alt="GitHub"> GitHub</div>
-                <div class="tool"><img src="https://skillicons.dev/icons?i=vscode" alt="VS Code"> VS Code</div>
-            </div>
-        </details>
 
         <footer>© 2026 Brayan Davi Dias Miranda</footer>
     </div>
