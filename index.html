@@ -197,16 +197,16 @@
         <footer>© 2026 Brayan Davi Dias Miranda</footer>
     </div>
     <script>
-        // Fundo animado: linhas finas de onda estilo sinal/osciloscópio + grade tecnológica + partículas.
+        // Fundo animado: linhas finas de onda estilo fibra ótica — pulsos de luz azul correndo rápido, grade + partículas.
         (function () {
             var canvas = document.getElementById('waves');
             var ctx = canvas.getContext('2d');
             var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
             var waves = [
-                { color: 'rgba(0, 191, 255, 0.85)', amp: 30, len: 0.0016, speed: 0.9, y: 0.80, phase: 0, width: 1.8 },
-                { color: 'rgba(37, 99, 235, 0.70)', amp: 40, len: 0.0011, speed: 0.6, y: 0.88, phase: 2, width: 1.5 },
-                { color: 'rgba(0, 255, 255, 0.55)', amp: 20, len: 0.0024, speed: 1.2, y: 0.72, phase: 4, width: 1.2 },
-                { color: 'rgba(0, 191, 255, 0.40)', amp: 24, len: 0.0014, speed: 0.7, y: 0.16, phase: 1, width: 1.2 }
+                { color: 'rgba(0, 191, 255, 0.85)', amp: 30, len: 0.0016, speed: 2.2, y: 0.80, phase: 0, width: 1.8 },
+                { color: 'rgba(37, 99, 235, 0.70)', amp: 40, len: 0.0011, speed: 1.6, y: 0.88, phase: 2, width: 1.5 },
+                { color: 'rgba(0, 255, 255, 0.55)', amp: 20, len: 0.0024, speed: 3.0, y: 0.72, phase: 4, width: 1.2 },
+                { color: 'rgba(0, 191, 255, 0.40)', amp: 24, len: 0.0014, speed: 1.9, y: 0.16, phase: 1, width: 1.2 }
             ];
             var dots = [];
             function resize() {
@@ -246,9 +246,9 @@
                 ctx.shadowBlur = 10;
                 ctx.stroke();
                 ctx.shadowBlur = 0;
-                // pontinhos de dados viajando sobre a linha
+                // pontinhos de dados viajando sobre a linha (rápidos)
                 for (var i = 0; i < 3; i++) {
-                    var dx = ((t * 45 * w.speed + i * (W / 3) + w.phase * 90) % (W + 60)) - 30;
+                    var dx = ((t * 140 * w.speed + i * (W / 3) + w.phase * 90) % (W + 60)) - 30;
                     ctx.beginPath();
                     ctx.arc(dx, waveY(w, dx, t), 2.6, 0, Math.PI * 2);
                     ctx.fillStyle = 'rgba(180, 235, 255, 0.95)';
@@ -256,6 +256,31 @@
                     ctx.shadowBlur = 12;
                     ctx.fill();
                     ctx.shadowBlur = 0;
+                }
+                // pulsos de luz correndo pela linha, estilo fibra ótica
+                for (var p = 0; p < 2; p++) {
+                    var px = ((t * 260 * w.speed + p * (W / 2) + w.phase * 200) % (W + 260)) - 130;
+                    var sx = Math.max(0, px - 150);
+                    ctx.beginPath();
+                    for (var tx = sx; tx <= px && tx <= W; tx += 4) {
+                        if (tx === sx) ctx.moveTo(tx, waveY(w, tx, t));
+                        else ctx.lineTo(tx, waveY(w, tx, t));
+                    }
+                    ctx.strokeStyle = 'rgba(140, 220, 255, 0.9)';
+                    ctx.lineWidth = 2.4;
+                    ctx.shadowColor = 'rgba(0, 191, 255, 1)';
+                    ctx.shadowBlur = 16;
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+                    if (px > 0 && px < W) {
+                        ctx.beginPath();
+                        ctx.arc(px, waveY(w, px, t), 3.2, 0, Math.PI * 2);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.shadowColor = 'rgba(0, 191, 255, 1)';
+                        ctx.shadowBlur = 18;
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
                 }
             }
             function drawGrid() {
